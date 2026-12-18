@@ -20,6 +20,7 @@ const PopoverGlobalStyles = createGlobalStyle`
     z-index: 50;
   }
 
+  .kf-popover__content.dark,
   .dark .kf-popover__content {
     background: var(--kf-color-gray-900, oklch(0.039 0.01 240));
     color: var(--kf-color-gray-50, oklch(0.98 0 0));
@@ -103,6 +104,21 @@ const PopoverGlobalStyles = createGlobalStyle`
   }
 `;
 
+function useIsDark() {
+  const [dark, setDark] = React.useState(false);
+
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const update = () => setDark(root.classList.contains("dark"));
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  return dark;
+}
+
 function Popover({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
@@ -121,6 +137,7 @@ function PopoverContent({
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+  const dark = useIsDark();
   return (
     <>
       <PopoverGlobalStyles />
@@ -129,7 +146,7 @@ function PopoverContent({
           data-slot="popover-content"
           align={align}
           sideOffset={sideOffset}
-          className={cn("kf-popover__content", className)}
+          className={cn("kf-popover__content", dark && "dark", className)}
           {...props}
         />
       </PopoverPrimitive.Portal>
