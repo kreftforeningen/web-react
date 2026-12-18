@@ -46,9 +46,12 @@ const CardDemo = lazy(() => import("@/demo/card"));
 const CarouselDemo = lazy(() => import("@/demo/carousel"));
 const ChartDemo = lazy(() => import("@/demo/chart"));
 const CheckboxDemo = lazy(() => import("@/demo/checkbox"));
+const CodeBlockDemo = lazy(() => import("@/demo/code-block"));
 const CollapsibleDemo = lazy(() => import("@/demo/collapsible"));
+const ComboboxDemo = lazy(() => import("@/demo/combobox"));
 const CommandDemo = lazy(() => import("@/demo/command"));
 const ContextMenuDemo = lazy(() => import("@/demo/context-menu"));
+const DatePickerDemo = lazy(() => import("@/demo/date-picker"));
 const DialogDemo = lazy(() => import("@/demo/dialog"));
 const DirectionDemo = lazy(() => import("@/demo/direction"));
 const DownloadDemo = lazy(() => import("@/demo/download"));
@@ -71,6 +74,8 @@ const LabelDemo = lazy(() => import("@/demo/label"));
 const LinkListDemo = lazy(() => import("@/demo/link-list"));
 const MarkerDemo = lazy(() => import("@/demo/marker"));
 const MenubarDemo = lazy(() => import("@/demo/menubar"));
+const MessageDemo = lazy(() => import("@/demo/message"));
+const MessageScrollerDemo = lazy(() => import("@/demo/message-scroller"));
 const ModeToggleDemo = lazy(() => import("@/demo/mode-toggle"));
 const NativeSelectDemo = lazy(() => import("@/demo/native-select"));
 const NavigationMenuDemo = lazy(() => import("@/demo/navigation-menu"));
@@ -78,6 +83,7 @@ const PaginationDemo = lazy(() => import("@/demo/pagination"));
 const PersonDemo = lazy(() => import("@/demo/person"));
 const PopoverDemo = lazy(() => import("@/demo/popover"));
 const ProgressDemo = lazy(() => import("@/demo/progress"));
+const QuestionnaireDemo = lazy(() => import("@/demo/questionnaire"));
 const RadioGroupDemo = lazy(() => import("@/demo/radio-group"));
 const ResizableDemo = lazy(() => import("@/demo/resizable"));
 const ScrollAreaDemo = lazy(() => import("@/demo/scroll-area"));
@@ -97,6 +103,7 @@ const TimelineDemo = lazy(() => import("@/demo/timeline"));
 const ToggleDemo = lazy(() => import("@/demo/toggle"));
 const ToggleGroupDemo = lazy(() => import("@/demo/toggle-group"));
 const TooltipDemo = lazy(() => import("@/demo/tooltip"));
+const TraceDemo = lazy(() => import("@/demo/trace"));
 
 import { ThemeProvider } from "./theme-provider";
 
@@ -186,8 +193,16 @@ const navigationItems = [
     to: "/checkbox",
   },
   {
+    label: "Code Block",
+    to: "/code-block",
+  },
+  {
     label: "Collapsible",
     to: "/collapsible",
+  },
+  {
+    label: "Combobox",
+    to: "/combobox",
   },
   {
     label: "Command",
@@ -196,6 +211,10 @@ const navigationItems = [
   {
     label: "Context Menu",
     to: "/context-menu",
+  },
+  {
+    label: "Date Picker",
+    to: "/date-picker",
   },
   {
     label: "Dialog",
@@ -286,6 +305,14 @@ const navigationItems = [
     to: "/menubar",
   },
   {
+    label: "Message",
+    to: "/message",
+  },
+  {
+    label: "Message Scroller",
+    to: "/message-scroller",
+  },
+  {
     label: "Mode Toggle",
     to: "/mode-toggle",
   },
@@ -312,6 +339,10 @@ const navigationItems = [
   {
     label: "Progress",
     to: "/progress",
+  },
+  {
+    label: "Questionnaire",
+    to: "/questionnaire",
   },
   {
     label: "Radio Group",
@@ -388,6 +419,10 @@ const navigationItems = [
   {
     label: "Tooltip",
     to: "/tooltip",
+  },
+  {
+    label: "Trace",
+    to: "/trace",
   },
 ];
 
@@ -586,10 +621,26 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/code-block",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <CodeBlockDemo />
+          </Suspense>
+        ),
+      },
+      {
         path: "/collapsible",
         element: (
           <Suspense fallback={<Spinner />}>
             <CollapsibleDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/combobox",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <ComboboxDemo />
           </Suspense>
         ),
       },
@@ -606,6 +657,14 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<Spinner />}>
             <ContextMenuDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/date-picker",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <DatePickerDemo />
           </Suspense>
         ),
       },
@@ -786,6 +845,22 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/message",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <MessageDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/message-scroller",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <MessageScrollerDemo />
+          </Suspense>
+        ),
+      },
+      {
         path: "/mode-toggle",
         element: (
           <Suspense fallback={<Spinner />}>
@@ -838,6 +913,14 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<Spinner />}>
             <ProgressDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/questionnaire",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <QuestionnaireDemo />
           </Suspense>
         ),
       },
@@ -990,6 +1073,14 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<Spinner />}>
             <TooltipDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/trace",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <TraceDemo />
           </Suspense>
         ),
       },

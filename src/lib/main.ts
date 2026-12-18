@@ -105,10 +105,32 @@ export {
 export type { ChartConfig } from "../chart";
 export { Checkbox } from "../checkbox";
 export {
+  CodeBlock,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockActions,
+  CodeBlockCopyButton,
+  CodeBlockContent,
+  CodeBlockLine,
+  CodeBlockFooter,
+} from "../code-block";
+export {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../collapsible";
+export {
+  Combobox,
+  ComboboxTrigger,
+  ComboboxValue,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxList,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxItem,
+  ComboboxSeparator,
+} from "../combobox";
 export {
   Command,
   CommandDialog,
@@ -137,6 +159,7 @@ export {
   ContextMenuSubTrigger,
   ContextMenuRadioGroup,
 } from "../context-menu";
+export { DatePicker, DatePickerTrigger, DatePickerContent } from "../date-picker";
 export { DirectionProvider, useDirection } from "../direction";
 export {
   Dialog,
@@ -324,6 +347,21 @@ export {
   MenubarSubTrigger,
   MenubarSubContent,
 } from "../menubar";
+export {
+  MessageGroup,
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageHeader,
+} from "../message";
+export {
+  MessageScroller,
+  MessageScrollerViewport,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerButton,
+} from "../message-scroller";
 export { ModeToggle } from "../mode-toggle";
 export {
   NativeSelect,
@@ -367,6 +405,23 @@ export {
   PopoverAnchor,
 } from "../popover";
 export { Progress } from "../progress";
+export {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoiceDescription,
+  QuestionnaireChoices,
+  QuestionnaireDescription,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from "../questionnaire";
 export { RadioGroup, RadioGroupItem } from "../radio-group";
 export {
   ResizableHandle,
@@ -458,5 +513,15 @@ export {
   TooltipProvider,
   TooltipTrigger,
 } from "../tooltip";
+export {
+  Trace,
+  TraceLine,
+  TraceIcon,
+  TraceTitle,
+  TraceDescription,
+  TraceCollapsible,
+  TraceCollapsibleTrigger,
+  TraceCollapsibleContent,
+} from "../trace";
 export { useIsMobile } from "../hooks/use-mobile";
 export { VStack } from "@/vstack";
