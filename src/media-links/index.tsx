@@ -4,58 +4,22 @@ import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { createGlobalStyle } from "styled-components";
 
+import { Banner, BannerContent, BannerImage } from "@/banner";
 import { cn } from "@/lib/utils";
 
 const MediaLinksStyles = createGlobalStyle`
-  .kf-media-links {
-    container-type: inline-size;
-    container-name: media-links;
-  }
-
-  .kf-media-links__panel {
-    display: grid;
-    gap: calc(var(--kf-spacing, 0.25rem) * 6);
-    border-radius: var(--kf-radius-2xl, 1rem);
+  .kf-banner.kf-media-links__panel[data-color="default"] {
     background: var(--kf-color-gray-100, #f3f4f6);
     color: var(--kf-color-gray-950, #0f172a);
-    padding: calc(var(--kf-spacing, 0.25rem) * 6);
     box-shadow: var(--kf-shadow-sm, 0 1px 3px 0 rgb(15 23 42 / 0.1), 0 1px 2px -1px rgb(15 23 42 / 0.1));
   }
 
-  .dark .kf-media-links__panel {
+  .dark .kf-banner.kf-media-links__panel[data-color="default"] {
     background: var(--kf-color-gray-900, #111827);
     color: var(--kf-color-gray-50, #f9fafb);
   }
 
-  @container media-links (min-width: 40rem) {
-    .kf-media-links__panel:has(> .kf-media-links__image) {
-      grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
-      align-items: start;
-    }
-  }
-
-  .kf-media-links__image {
-    width: 100%;
-    max-height: 16rem;
-    object-fit: cover;
-    border-radius: var(--kf-radius-xl, 0.75rem);
-    background: var(--kf-color-gray-200, #e5e7eb);
-  }
-
-  .dark .kf-media-links__image {
-    background: var(--kf-color-gray-800, #1f2937);
-  }
-
-  @container media-links (min-width: 40rem) {
-    .kf-media-links__image {
-      max-height: none;
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  .kf-media-links__body {
-    display: flex;
-    flex-direction: column;
+  .kf-banner__content.kf-media-links__body {
     gap: calc(var(--kf-spacing, 0.25rem) * 4);
     min-width: 0;
   }
@@ -170,7 +134,10 @@ type MediaLink = {
   href: string;
 };
 
-type MediaLinksProps = Omit<React.ComponentProps<"section">, "title"> & {
+type MediaLinksProps = Omit<
+  React.ComponentProps<"section">,
+  "title" | "color"
+> & {
   title?: string;
   description?: React.ReactNode;
   image?: MediaImage;
@@ -192,9 +159,10 @@ function MediaLinks({
 
   return (
     <MediaLinksTitleId.Provider value={titleId}>
-      <div data-slot="media-links" className="kf-media-links">
       <MediaLinksStyles />
-      <section
+      <Banner
+        as="section"
+        data-slot="media-links"
         aria-labelledby={title || children ? titleId : undefined}
         className={cn("kf-media-links__panel", className)}
         {...props}
@@ -227,8 +195,7 @@ function MediaLinks({
             </MediaLinksBody>
           </>
         )}
-      </section>
-      </div>
+      </Banner>
     </MediaLinksTitleId.Provider>
   );
 }
@@ -239,9 +206,9 @@ function MediaLinksImage({
   ...props
 }: Omit<React.ComponentProps<"img">, "alt"> & { alt: string }) {
   return (
-    <img
+    <BannerImage
       data-slot="media-links-image"
-      className={cn("kf-media-links__image", className)}
+      className={className}
       alt={alt}
       {...props}
     />
@@ -250,7 +217,7 @@ function MediaLinksImage({
 
 function MediaLinksBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
+    <BannerContent
       data-slot="media-links-body"
       className={cn("kf-media-links__body", className)}
       {...props}

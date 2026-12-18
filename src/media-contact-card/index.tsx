@@ -4,58 +4,22 @@ import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { createGlobalStyle } from "styled-components";
 
+import { Banner, BannerContent, BannerImage } from "@/banner";
 import { cn } from "@/lib/utils";
 
 const MediaContactCardStyles = createGlobalStyle`
-  .kf-media-contact {
-    container-type: inline-size;
-    container-name: media-contact;
-  }
-
-  .kf-media-contact__panel {
-    display: grid;
-    gap: calc(var(--kf-spacing, 0.25rem) * 6);
-    border-radius: var(--kf-radius-2xl, 1rem);
+  .kf-banner.kf-media-contact__panel[data-color="default"] {
     background: var(--kf-color-gray-100, #f3f4f6);
     color: var(--kf-color-gray-950, #0f172a);
-    padding: calc(var(--kf-spacing, 0.25rem) * 6);
     box-shadow: var(--kf-shadow-sm, 0 1px 3px 0 rgb(15 23 42 / 0.1), 0 1px 2px -1px rgb(15 23 42 / 0.1));
   }
 
-  .dark .kf-media-contact__panel {
+  .dark .kf-banner.kf-media-contact__panel[data-color="default"] {
     background: var(--kf-color-gray-900, #111827);
     color: var(--kf-color-gray-50, #f9fafb);
   }
 
-  @container media-contact (min-width: 40rem) {
-    .kf-media-contact__panel:has(> .kf-media-contact__image) {
-      grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
-      align-items: start;
-    }
-  }
-
-  .kf-media-contact__image {
-    width: 100%;
-    max-height: 16rem;
-    object-fit: cover;
-    border-radius: var(--kf-radius-xl, 0.75rem);
-    background: var(--kf-color-gray-200, #e5e7eb);
-  }
-
-  .dark .kf-media-contact__image {
-    background: var(--kf-color-gray-800, #1f2937);
-  }
-
-  @container media-contact (min-width: 40rem) {
-    .kf-media-contact__image {
-      max-height: none;
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  .kf-media-contact__body {
-    display: flex;
-    flex-direction: column;
+  .kf-banner__content.kf-media-contact__body {
     gap: calc(var(--kf-spacing, 0.25rem) * 4);
     min-width: 0;
   }
@@ -206,7 +170,10 @@ type MediaContactLink = {
   icon?: React.ReactNode;
 };
 
-type MediaContactCardProps = Omit<React.ComponentProps<"section">, "title"> & {
+type MediaContactCardProps = Omit<
+  React.ComponentProps<"section">,
+  "title" | "color"
+> & {
   title?: string;
   description?: React.ReactNode;
   image?: MediaImage;
@@ -230,9 +197,10 @@ function MediaContactCard({
 
   return (
     <MediaContactCardTitleId.Provider value={titleId}>
-      <div data-slot="media-contact-card" className="kf-media-contact">
       <MediaContactCardStyles />
-      <section
+      <Banner
+        as="section"
+        data-slot="media-contact-card"
         aria-labelledby={title || children ? titleId : undefined}
         className={cn("kf-media-contact__panel", className)}
         {...props}
@@ -274,8 +242,7 @@ function MediaContactCard({
             </MediaContactCardBody>
           </>
         )}
-      </section>
-      </div>
+      </Banner>
     </MediaContactCardTitleId.Provider>
   );
 }
@@ -286,9 +253,9 @@ function MediaContactCardImage({
   ...props
 }: Omit<React.ComponentProps<"img">, "alt"> & { alt: string }) {
   return (
-    <img
+    <BannerImage
       data-slot="media-contact-card-image"
-      className={cn("kf-media-contact__image", className)}
+      className={className}
       alt={alt}
       {...props}
     />
@@ -300,7 +267,7 @@ function MediaContactCardBody({
   ...props
 }: React.ComponentProps<"div">) {
   return (
-    <div
+    <BannerContent
       data-slot="media-contact-card-body"
       className={cn("kf-media-contact__body", className)}
       {...props}
