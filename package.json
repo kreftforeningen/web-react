@@ -1,6 +1,6 @@
 {
   "name": "@kreftforeningen/web-react",
-  "version": "1.0.49",
+  "version": "1.0.48",
   "type": "module",
   "publishConfig": {
     "access": "public"

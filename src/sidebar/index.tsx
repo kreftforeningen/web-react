@@ -279,7 +279,9 @@ const SidebarGlobalStyles = createGlobalStyle`
 
   .kf-sidebar__menu-button:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kf-color-blue-600, #1d4ed8) 20%, transparent);
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
   }
 
   .kf-sidebar__menu-button[data-active="true"] {
@@ -313,7 +315,9 @@ const SidebarGlobalStyles = createGlobalStyle`
 
   .kf-sidebar__menu-link:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kf-color-blue-600, #1d4ed8) 20%, transparent);
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
   }
 
   .kf-sidebar__menu-link[data-active="true"] {

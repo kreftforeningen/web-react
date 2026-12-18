@@ -35,7 +35,15 @@ const MessageGlobalStyles = createGlobalStyle`
     justify-content: center;
     overflow: hidden;
     border-radius: 9999px;
-    background: var(--kf-color-gray-100, #f3f4f6);
+    background: var(--kf-color-gray-200, #e5e7eb);
+    color: var(--kf-color-gray-900, #111827);
+    font-size: var(--kf-text-sm, 0.875rem);
+    font-weight: 600;
+  }
+
+  .dark .kf-message__avatar {
+    background: var(--kf-color-gray-700, #374151);
+    color: var(--kf-color-gray-50, #f9fafb);
   }
 
   .kf-message__content {
@@ -60,7 +68,12 @@ const MessageGlobalStyles = createGlobalStyle`
     align-items: center;
     gap: calc(var(--kf-spacing, 0.25rem) * 2);
     font-size: var(--kf-text-sm, 0.875rem);
-    color: var(--kf-color-gray-500, #6b7280);
+    color: var(--kf-color-gray-700, #374151);
+  }
+
+  .dark .kf-message__header,
+  .dark .kf-message__footer {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 
   .kf-message[data-align="end"] .kf-message__footer {

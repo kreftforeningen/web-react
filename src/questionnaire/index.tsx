@@ -5,6 +5,7 @@ import { createGlobalStyle } from "styled-components";
 import { CheckIcon } from "lucide-react";
 
 import { Button } from "@/button";
+import { Input } from "@/input";
 import { cn } from "@/lib/utils";
 
 const QuestionnaireGlobalStyles = createGlobalStyle`
@@ -18,9 +19,13 @@ const QuestionnaireGlobalStyles = createGlobalStyle`
   }
 
   .kf-questionnaire__progress {
-    color: var(--kf-color-gray-500, #6b7280);
+    color: var(--kf-color-gray-700, #374151);
     font-size: var(--kf-text-sm, 0.875rem);
     font-variant-numeric: tabular-nums;
+  }
+
+  .dark .kf-questionnaire__progress {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 
   .kf-questionnaire__title {
@@ -30,7 +35,12 @@ const QuestionnaireGlobalStyles = createGlobalStyle`
 
   .kf-questionnaire__description,
   .kf-questionnaire__choice-description {
-    color: var(--kf-color-gray-600, #4b5563);
+    color: var(--kf-color-gray-700, #374151);
+  }
+
+  .dark .kf-questionnaire__description,
+  .dark .kf-questionnaire__choice-description {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 
   .kf-questionnaire__choices {
@@ -45,18 +55,43 @@ const QuestionnaireGlobalStyles = createGlobalStyle`
     display: flex;
     align-items: flex-start;
     gap: calc(var(--kf-spacing, 0.25rem) * 3);
+    min-height: calc(var(--kf-spacing, 0.25rem) * 11);
     padding: calc(var(--kf-spacing, 0.25rem) * 3);
-    border: var(--kf-border-1, 1px) solid var(--kf-color-gray-300, rgba(15, 23, 42, 0.12));
-    border-radius: var(--kf-radius-md, 0.375rem);
-    background: transparent;
-    color: inherit;
+    border: 0;
+    border-radius: var(--kf-radius-xl, 0.75rem);
+    background: var(--kf-color-gray-100, #f3f4f6);
+    color: var(--kf-color-gray-950, #0f172a);
+    box-shadow: var(--kf-shadow-sm, 0 1px 2px 0 rgb(15 23 42 / 0.06));
     cursor: pointer;
     text-align: start;
   }
 
+  .dark .kf-questionnaire__choice {
+    background: var(--kf-color-gray-900, #111827);
+    color: var(--kf-color-gray-50, #f9fafb);
+  }
+
   .kf-questionnaire__choice[data-checked="true"] {
-    border-color: var(--kf-color-blue-400, #60a5fa);
-    background: color-mix(in srgb, var(--kf-color-blue-400, #60a5fa) 12%, transparent);
+    background: color-mix(in srgb, var(--kf-color-blue-700, #1d4ed8) 12%, var(--kf-color-gray-100, #f3f4f6));
+    box-shadow: inset 0 0 0 2px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-questionnaire__choice[data-checked="true"] {
+    background: color-mix(in srgb, var(--kf-color-blue-400, #60a5fa) 18%, var(--kf-color-gray-900, #111827));
+    box-shadow: inset 0 0 0 2px var(--kf-color-blue-400, #60a5fa);
+  }
+
+  .kf-questionnaire__choice:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-questionnaire__choice:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-questionnaire__indicator {
@@ -75,20 +110,15 @@ const QuestionnaireGlobalStyles = createGlobalStyle`
   }
 
   .kf-questionnaire__choice[data-checked="true"] .kf-questionnaire__indicator {
-    background: var(--kf-color-blue-400, #60a5fa);
-    border-color: var(--kf-color-blue-400, #60a5fa);
-    color: white;
+    background: var(--kf-color-blue-700, #1d4ed8);
+    border-color: var(--kf-color-blue-700, #1d4ed8);
+    color: var(--kf-color-blue-50, #eff6ff);
   }
 
-  .kf-questionnaire__input {
-    width: 100%;
-    min-height: 2.5rem;
-    padding: calc(var(--kf-spacing, 0.25rem) * 2) calc(var(--kf-spacing, 0.25rem) * 3);
-    border: var(--kf-border-1, 1px) solid var(--kf-color-gray-300, rgba(15, 23, 42, 0.12));
-    border-radius: var(--kf-radius-md, 0.375rem);
-    background: var(--kf-color-gray-50, #f9fafb);
-    color: inherit;
-    font: inherit;
+  .dark .kf-questionnaire__choice[data-checked="true"] .kf-questionnaire__indicator {
+    background: var(--kf-color-blue-400, #60a5fa);
+    border-color: var(--kf-color-blue-400, #60a5fa);
+    color: var(--kf-color-gray-950, #0f172a);
   }
 
   .kf-questionnaire__error {
@@ -124,7 +154,12 @@ type QuestionnaireContextValue = {
 };
 
 const QuestionnaireContext = React.createContext<QuestionnaireContextValue | null>(null);
-const ItemContext = React.createContext<{ id: string; required: boolean } | null>(null);
+const ItemContext = React.createContext<{
+  id: string;
+  required: boolean;
+  titleId: string;
+  errorId: string;
+} | null>(null);
 
 function useQuestionnaire() {
   const context = React.useContext(QuestionnaireContext);
@@ -167,7 +202,7 @@ function Questionnaire({
       current === "" ||
       (Array.isArray(current) && current.length === 0);
     if (required && empty) {
-      setError("Choose an answer to continue.");
+        setError("Answer this question to continue.");
       return false;
     }
     setError("");
@@ -235,6 +270,7 @@ function QuestionnaireProgress({ className, ...props }: React.ComponentProps<"p"
     <p
       data-slot="questionnaire-progress"
       className={cn("kf-questionnaire__progress", className)}
+      aria-live="polite"
       {...props}
     >
       {step + 1} of {count}
@@ -250,7 +286,9 @@ function QuestionnaireItem({
   ...props
 }: React.ComponentProps<"div"> & { id: string; required?: boolean }) {
   return (
-    <ItemContext.Provider value={{ id, required }}>
+    <ItemContext.Provider
+      value={{ id, required, titleId: `${id}-title`, errorId: `${id}-error` }}
+    >
       <div
         data-slot="questionnaire-item"
         className={cn(className)}
@@ -263,8 +301,10 @@ function QuestionnaireItem({
 }
 
 function QuestionnaireTitle({ className, ...props }: React.ComponentProps<"h2">) {
+  const item = React.useContext(ItemContext);
   return (
     <h2
+      id={item?.titleId}
       data-slot="questionnaire-title"
       className={cn("kf-questionnaire__title", className)}
       {...props}
@@ -283,10 +323,14 @@ function QuestionnaireDescription({ className, ...props }: React.ComponentProps<
 }
 
 function QuestionnaireChoices({ className, ...props }: React.ComponentProps<"div">) {
+  const item = React.useContext(ItemContext);
+  const { error } = useQuestionnaire();
   return (
     <div
       data-slot="questionnaire-choices"
       role="group"
+      aria-labelledby={item?.titleId}
+      aria-describedby={error ? item?.errorId : undefined}
       className={cn("kf-questionnaire__choices", className)}
       {...props}
     />
@@ -314,6 +358,8 @@ function QuestionnaireChoice({
   return (
     <button
       type="button"
+      role={choiceType === "checkbox" ? "checkbox" : "radio"}
+      aria-checked={checked}
       data-slot="questionnaire-choice"
       data-type={choiceType}
       data-checked={checked}
@@ -357,15 +403,18 @@ function QuestionnaireInput({
   ...props
 }: React.ComponentProps<"input">) {
   const item = React.useContext(ItemContext);
-  const { answers, setAnswer } = useQuestionnaire();
+  const { answers, setAnswer, error } = useQuestionnaire();
   if (!item) {
     throw new Error("QuestionnaireInput must be used inside QuestionnaireItem");
   }
   const value = answers[item.id];
   return (
-    <input
+    <Input
       data-slot="questionnaire-input"
-      className={cn("kf-questionnaire__input", className)}
+      className={className}
+      aria-labelledby={item.titleId}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? item.errorId : undefined}
       value={typeof value === "string" ? value : ""}
       onChange={(event) => setAnswer(item.id, event.target.value)}
       {...props}
@@ -374,12 +423,15 @@ function QuestionnaireInput({
 }
 
 function QuestionnaireError({ className, ...props }: React.ComponentProps<"p">) {
+  const item = React.useContext(ItemContext);
   const { error } = useQuestionnaire();
   if (!error) {
     return null;
   }
   return (
     <p
+      id={item?.errorId}
+      role="alert"
       data-slot="questionnaire-error"
       className={cn("kf-questionnaire__error", className)}
       {...props}

@@ -28,16 +28,28 @@ const TraceGlobalStyles = createGlobalStyle`
     min-width: 0;
     align-items: center;
     gap: calc(var(--kf-spacing, 0.25rem) * 2);
-    color: var(--kf-color-gray-600, #4b5563);
+    color: var(--kf-color-gray-700, #374151);
     text-align: left;
+  }
+
+  .dark .kf-trace__line {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 
   .kf-trace__line[data-status="error"] {
     color: var(--kf-color-red-700, #b91c1c);
   }
 
+  .dark .kf-trace__line[data-status="error"] {
+    color: var(--kf-color-red-300, #fca5a5);
+  }
+
   .kf-trace__line[data-status="pending"] {
-    opacity: 0.6;
+    color: var(--kf-color-gray-600, #4b5563);
+  }
+
+  .dark .kf-trace__line[data-status="pending"] {
+    color: var(--kf-color-gray-400, #9ca3af);
   }
 
   .kf-trace__icon {
@@ -56,8 +68,12 @@ const TraceGlobalStyles = createGlobalStyle`
 
   .kf-trace__description {
     flex-shrink: 0;
-    color: var(--kf-color-gray-500, #6b7280);
+    color: var(--kf-color-gray-700, #374151);
     font-variant-numeric: tabular-nums;
+  }
+
+  .dark .kf-trace__description {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 
   .kf-trace__trigger {
@@ -72,6 +88,20 @@ const TraceGlobalStyles = createGlobalStyle`
     color: inherit;
     cursor: pointer;
     text-align: left;
+    border-radius: var(--kf-radius-md, 0.375rem);
+  }
+
+  .kf-trace__trigger:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-trace__trigger:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-trace__chevron {
@@ -85,8 +115,12 @@ const TraceGlobalStyles = createGlobalStyle`
   .kf-trace__content {
     min-width: 0;
     padding-inline-start: calc(var(--kf-spacing, 0.25rem) * 6);
-    color: var(--kf-color-gray-600, #4b5563);
+    color: var(--kf-color-gray-700, #374151);
     overflow-wrap: anywhere;
+  }
+
+  .dark .kf-trace__content {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 `;
 

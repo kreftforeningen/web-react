@@ -1,0 +1,31 @@
+---
+description: Check UI changes against WCAG 2.2 AA and the shared visual system before finishing.
+alwaysApply: true
+---
+
+# WCAG and visual consistency
+
+When you add or change UI, check it against WCAG 2.2 AA and `.cursor/theme.md` before finishing. Fix what you touch. Do not ship a control that only looks right.
+
+- Give every control a name, role, and value. Icon-only buttons need an accessible name. Inputs need a label, not only a placeholder. Tie errors to the field with `aria-invalid` and `aria-describedby`.
+- Keep every interactive control usable from the keyboard. Visible focus uses this ring, in light and dark:
+
+```css
+.kf-example:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--kf-color-gray-50, #ffffff),
+    0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+}
+.dark .kf-example:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+    0 0 0 4px var(--kf-color-blue-400, #60a5fa);
+}
+```
+
+- Text contrast is at least 4.5:1. UI boundaries and focus rings are at least 3:1. Use `--kf-color-gray-700` or darker for muted text on light surfaces, and `--kf-color-gray-300` or lighter in dark mode. Do not use opacity to dim required text.
+- Do not use color as the only cue. Pair it with text, an icon, or a second visual change.
+- Interactive targets are at least 24px, and match the 44px control height when they are buttons or inputs.
+- Honor `prefers-reduced-motion`. Hover content must be dismissible, hoverable, and persistent.
+- Match the existing system: `--kf-*` tokens with fallbacks, pill buttons, `--kf-radius-2xl` surfaces, `--kf-radius-md` fields, spacing in multiples of `--kf-spacing`, 1rem icons, soft shadows, and both light and dark styles.

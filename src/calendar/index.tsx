@@ -208,7 +208,20 @@ const CalendarGlobalStyles = createGlobalStyle`
 
   .kf-calendar__day-button > span {
     font-size: var(--kf-text-xs, 0.75rem);
-    opacity: 0.7;
+    color: var(--kf-color-gray-700, #374151);
+  }
+
+  .dark .kf-calendar__day-button > span {
+    color: var(--kf-color-gray-300, #d1d5db);
+  }
+
+  .kf-calendar__day-button[data-selected-single="true"] > span,
+  .kf-calendar__day-button[data-range-start="true"] > span,
+  .kf-calendar__day-button[data-range-end="true"] > span,
+  .dark .kf-calendar__day-button[data-selected-single="true"] > span,
+  .dark .kf-calendar__day-button[data-range-start="true"] > span,
+  .dark .kf-calendar__day-button[data-range-end="true"] > span {
+    color: inherit;
   }
 
   .kf-calendar__day-button:focus-visible {

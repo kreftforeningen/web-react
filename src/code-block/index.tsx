@@ -20,20 +20,19 @@ const CodeBlockGlobalStyles = createGlobalStyle`
     min-width: 0;
     flex-direction: column;
     overflow: hidden;
-    border: var(--kf-border-1, 1px) solid var(--kf-color-gray-300, rgba(15, 23, 42, 0.12));
-    border-radius: var(--kf-radius-lg, 0.5rem);
-    background: var(--kf-color-gray-50, #f9fafb);
+    border-radius: var(--kf-radius-2xl, 1rem);
+    background: var(--kf-color-gray-100, #f3f4f6);
     color: var(--kf-color-gray-950, #0f172a);
+    box-shadow: var(--kf-shadow-sm, 0 1px 2px 0 rgb(15 23 42 / 0.06));
   }
 
   .dark .kf-code-block {
     background: var(--kf-color-gray-900, #111827);
     color: var(--kf-color-gray-50, #f9fafb);
-    border-color: var(--kf-color-gray-700, #374151);
   }
 
   .kf-code-block[data-variant="destructive"] {
-    border-color: var(--kf-color-red-700, #b91c1c);
+    box-shadow: inset 0 0 0 2px var(--kf-color-red-700, #b91c1c);
   }
 
   .kf-code-block__header,
@@ -58,6 +57,10 @@ const CodeBlockGlobalStyles = createGlobalStyle`
     color: var(--kf-color-red-700, #b91c1c);
   }
 
+  .dark .kf-code-block[data-variant="destructive"] .kf-code-block__title {
+    color: var(--kf-color-red-300, #fca5a5);
+  }
+
   .kf-code-block__actions {
     margin-inline-start: auto;
     display: flex;
@@ -77,6 +80,24 @@ const CodeBlockGlobalStyles = createGlobalStyle`
     line-height: 1.6;
     outline: none;
     white-space: pre;
+    color: var(--kf-color-gray-950, #0f172a);
+  }
+
+  .dark .kf-code-block__content {
+    color: var(--kf-color-gray-50, #f9fafb);
+  }
+
+  .kf-code-block__content:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      inset 0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-code-block__content:focus-visible {
+    box-shadow:
+      inset 0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      inset 0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-code-block[data-size="sm"] .kf-code-block__content {
@@ -107,9 +128,13 @@ const CodeBlockGlobalStyles = createGlobalStyle`
   .kf-code-block__content[data-numbered] .kf-code-block__line::before {
     counter-increment: line;
     content: counter(line);
-    color: var(--kf-color-gray-500, #6b7280);
+    color: var(--kf-color-gray-700, #374151);
     text-align: right;
     user-select: none;
+  }
+
+  .dark .kf-code-block__content[data-numbered] .kf-code-block__line::before {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 
   .kf-code-block__line[data-variant="added"] {
@@ -213,7 +238,7 @@ function CodeBlockCopyButton({
         data-slot="code-block-copy-button"
         variant="ghost"
         size="icon"
-        aria-label={copied ? "Copied" : "Copy"}
+        aria-label={copied ? "Copied" : "Copy code"}
         className={cn(className)}
         onClick={(event) => {
           onClick?.(event);
@@ -253,6 +278,7 @@ function CodeBlockContent({
       data-numbered={lineNumbers || undefined}
       dir="ltr"
       tabIndex={0}
+      aria-label="Code"
       style={{ counterReset: `line ${startLine - 1}`, ...style }}
       className={cn("kf-code-block__content", className)}
       {...props}

@@ -15,8 +15,15 @@ const MessageScrollerGlobalStyles = createGlobalStyle`
     height: 20rem;
     flex-direction: column;
     overflow: hidden;
-    border: var(--kf-border-1, 1px) solid var(--kf-color-gray-300, rgba(15, 23, 42, 0.12));
-    border-radius: var(--kf-radius-lg, 0.5rem);
+    border-radius: var(--kf-radius-2xl, 1rem);
+    background: var(--kf-color-gray-100, #f3f4f6);
+    color: var(--kf-color-gray-950, #0f172a);
+    box-shadow: var(--kf-shadow-sm, 0 1px 2px 0 rgb(15 23 42 / 0.06));
+  }
+
+  .dark .kf-message-scroller {
+    background: var(--kf-color-gray-900, #111827);
+    color: var(--kf-color-gray-50, #f9fafb);
   }
 
   .kf-message-scroller__viewport {
@@ -93,6 +100,8 @@ function MessageScroller({
       <MessageScrollerGlobalStyles />
       <div
         data-slot="message-scroller"
+        role="region"
+        aria-label="Messages"
         className={cn("kf-message-scroller", className)}
         {...props}
       >
