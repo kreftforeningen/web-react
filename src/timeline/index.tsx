@@ -37,6 +37,7 @@ const TimelineGlobalStyles = createGlobalStyle`
 
   .kf-timeline__item-content-wrapper {
     display: flex;
+    align-items: stretch;
     gap: calc(var(--kf-spacing, 0.25rem) * 2);
   }
 
@@ -47,10 +48,11 @@ const TimelineGlobalStyles = createGlobalStyle`
   }
 
   .kf-timeline__node {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0;
+    align-self: stretch;
     flex-shrink: 0;
   }
 
@@ -60,6 +62,8 @@ const TimelineGlobalStyles = createGlobalStyle`
   }
 
   .kf-timeline__dot {
+    position: relative;
+    z-index: 1;
     display: flex;
     height: calc(var(--kf-spacing, 0.25rem) * 4);
     width: calc(var(--kf-spacing, 0.25rem) * 4);
@@ -70,15 +74,12 @@ const TimelineGlobalStyles = createGlobalStyle`
     background: var(--kf-color-pink-600, #db2777);
   }
 
-  .kf-timeline__spacer-bottom {
-    height: calc(var(--kf-spacing, 0.25rem) * 2);
-    flex-shrink: 0;
-  }
-
   .kf-timeline__connector {
-    height: calc(var(--kf-spacing, 0.25rem) * 14);
+    position: absolute;
+    /* Start at the bottom of the dot and run through the next item's top spacer. */
+    top: calc(var(--kf-spacing, 0.25rem) * 6);
+    bottom: calc(var(--kf-spacing, 0.25rem) * -2);
     width: 2px;
-    flex-shrink: 0;
     background: var(--kf-color-pink-600, #db2777);
   }
 
@@ -141,7 +142,6 @@ function TimelineItem({
         <div className="kf-timeline__node">
           <span className="kf-timeline__spacer-top" aria-hidden="true" />
           <span className="kf-timeline__dot" aria-hidden="true" />
-          <span className="kf-timeline__spacer-bottom" aria-hidden="true" />
           {!isLast && (
             <span className="kf-timeline__connector" aria-hidden="true" />
           )}
