@@ -17,6 +17,7 @@ export default function InputGroupDemo() {
     <>
       <h2>Input Group</h2>
       <div className="app-form-grid">
+        <h3>Search</h3>
         <InputGroup>
           <InputGroupInput placeholder="Search..." />
           <InputGroupAddon>
@@ -24,6 +25,7 @@ export default function InputGroupDemo() {
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
         </InputGroup>
+        <h3>Prefix and menu</h3>
         <InputGroup>
           <InputGroupInput placeholder="example.com" />
           <InputGroupAddon>
@@ -42,6 +44,7 @@ export default function InputGroupDemo() {
             </DropdownMenu>
           </InputGroupAddon>
         </InputGroup>
+        <h3>Textarea</h3>
         <InputGroup>
           <InputGroupTextarea placeholder="Ask, Search or Chat..." />
           <InputGroupAddon align="block-end">

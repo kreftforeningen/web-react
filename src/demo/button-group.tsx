@@ -15,6 +15,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   Page,
+  VStack,
 } from "@/lib/main";
 import {
   ArchiveIcon,
@@ -34,6 +35,17 @@ export default function ButtonGroupDemo() {
   return (
     <Page.Block width="3xl" gutters>
       <h2>Button Group</h2>
+      <VStack gap={8} align="start">
+      <VStack gap={3} align="start">
+        <h3>Vertical</h3>
+        <ButtonGroup orientation="vertical">
+          <Button variant="outline">Top</Button>
+          <Button variant="outline">Middle</Button>
+          <Button variant="outline">Bottom</Button>
+        </ButtonGroup>
+      </VStack>
+      <VStack gap={3} align="start">
+        <h3>With a menu</h3>
       <ButtonGroup>
         <ButtonGroup>
           <Button
@@ -119,6 +131,8 @@ export default function ButtonGroupDemo() {
           </DropdownMenu>
         </ButtonGroup>
       </ButtonGroup>
+      </VStack>
+      </VStack>
     </Page.Block>
   );
 }
