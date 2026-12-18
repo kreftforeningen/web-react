@@ -1,4 +1,4 @@
-import { Checkbox, Label, Page, HStack, VStack } from "@/lib/main";
+import { Checkbox, HStack, Label, Page, VStack } from "@/lib/main";
 
 export default function CheckboxDemo() {
   return (
@@ -17,6 +17,10 @@ export default function CheckboxDemo() {
               By clicking this checkbox, you agree to the terms and conditions.
             </p>
           </div>
+        </HStack>
+        <HStack>
+          <Checkbox id="partial" checked="indeterminate" />
+          <Label htmlFor="partial">Some notifications</Label>
         </HStack>
         <HStack>
           <Checkbox id="toggle" disabled />

@@ -18,6 +18,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   Page,
+  VStack,
 } from "@/lib/main";
 import {
   Bell,
@@ -58,6 +59,23 @@ export default function DropdownMenuDemo() {
   return (
     <Page.Block width="3xl" gutters>
       <h2>Dropdown Menu</h2>
+      <VStack gap={8} align="start">
+      <VStack gap={3} align="start">
+        <h3>Simple</h3>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline">Open</Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem>Profile</DropdownMenuItem>
+            <DropdownMenuItem>Billing</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </VStack>
+      <VStack gap={3} align="start">
+        <h3>Full menu</h3>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline">Complex Menu</Button>
@@ -302,6 +320,8 @@ export default function DropdownMenuDemo() {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
+      </VStack>
+      </VStack>
     </Page.Block>
   );
 }

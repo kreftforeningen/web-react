@@ -2,6 +2,7 @@ import * as React from "react";
 
 import {
   Button,
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -11,6 +12,7 @@ import {
   CommandSeparator,
   CommandShortcut,
   Page,
+  VStack,
 } from "@/lib/main";
 import {
   Calendar as CalendarIcon,
@@ -28,9 +30,13 @@ export default function CommandDemo() {
     <Page.Block width="3xl" gutters>
       <h2>Command</h2>
 
+      <VStack gap={8} align="start">
+      <VStack gap={3} align="start">
+        <h3>Dialog</h3>
       <Button onClick={() => setOpen(true)} variant="outline" className="w-fit">
         Open Menu
       </Button>
+      </VStack>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Type a command or search..." />
@@ -70,6 +76,21 @@ export default function CommandDemo() {
           </CommandGroup>
         </CommandList>
       </CommandDialog>
+      <VStack gap={3} align="start">
+        <h3>Inline</h3>
+        <Command style={{ border: "1px solid var(--kf-color-gray-300, #d1d5db)", borderRadius: "0.75rem", maxWidth: "24rem" }}>
+          <CommandInput placeholder="Search components..." />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandGroup heading="Components">
+              <CommandItem>Accordion</CommandItem>
+              <CommandItem>Button</CommandItem>
+              <CommandItem>Dialog</CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </VStack>
+      </VStack>
     </Page.Block>
   );
 }
