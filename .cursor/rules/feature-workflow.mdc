@@ -1,0 +1,29 @@
+---
+description: Start feature work from main, and open the release pull request only when the user says to deploy.
+alwaysApply: true
+---
+
+# Feature and deploy workflow
+
+`main` is protected. Direct pushes are rejected. A pull request must pass the `build` check, which requires `package.json` `version` to be higher than the version published on npm. Merging to `main` publishes `@kreftforeningen/web-react`.
+
+## Start
+
+When the user asks to create a feature, fix, or other new work ("create a new feature, it should ..."):
+
+1. `git checkout main` and `git pull origin main`.
+2. Branch with `feature/`, `fix/`, or `docs/`.
+3. Implement, verify UI changes in the browser, and commit on that branch.
+4. Do not bump the version, push `main`, or open a pull request yet.
+
+## Deploy
+
+When the user says to deploy, release, or ship ("it should be deployed"):
+
+1. Set `version` to the next patch above `npm view @kreftforeningen/web-react version`. If another open branch already uses that patch, use the patch after it.
+2. Run `pnpm install --lockfile-only --ignore-scripts`.
+3. Commit `chore: release vX.Y.Z` with `package.json` and `pnpm-lock.yaml` if it changed.
+4. `git push -u origin HEAD` and open a pull request into `main` with `gh pr create`. If `gh` is not logged in, give the compare URL.
+5. Do not push `main`. Tell the user to merge after `build` passes. That merge publishes the package.
+
+Package updates follow `.cursor/rules/update-packages.mdc` on the same kind of branch. The version bump and pull request still wait for deploy.

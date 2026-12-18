@@ -76,7 +76,7 @@ You can override styles using the `className` prop, extend the provided variable
 
 ## Daily Development
 
-This project uses a straightforward feature-branch workflow. Branch off `main`, do the work, and merge back into `main`. Every push to `main` runs the release workflow and publishes to npm.
+This project uses a feature-branch workflow. Branch off `main`, do the work, and open a pull request when it is ready to deploy. `main` is protected, so a direct push is rejected. Merging the pull request pushes `main`, and the Release action publishes to npm.
 
 ### Development Workflow
 
@@ -94,36 +94,26 @@ This project uses a straightforward feature-branch workflow. Branch off `main`, 
    # or: git checkout -b fix/button-styling
    ```
 
-3. Implement changes and push
+3. Implement and commit on the branch. Leave the version unchanged until deploy.
 
    ```bash
    # edit files...
    git add .
    git commit -m "Implement feature"
-   git push -u origin HEAD
    ```
 
-4. Merge the branch locally (no PR workflow):
+4. When the work should be deployed, bump `package.json` `version` to the next patch above the version published on npm. The `build` check fails otherwise.
 
    ```bash
-   git checkout main
-   git pull origin main
-   git merge feature/new-component   # or your branch name
-   ```
-
-5. Prepare the release commit on `main` (manual version bump):
-
-   ```bash
-   git checkout main
-   git pull origin main
-   # update package.json version by hand
    pnpm install --lockfile-only --ignore-scripts
    git add package.json pnpm-lock.yaml
    git commit -m "chore: release vX.Y.Z"
-   git push origin main
+   git push -u origin HEAD
    ```
 
-6. The `Release` GitHub Action runs automatically on every push to `main` and publishes the package to npm.
+5. Open a pull request into `main`. Wait for the `build` check, then merge.
+
+6. Merging publishes the package. The Release action runs on every push to `main`.
 
 Notes:
 
