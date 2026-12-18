@@ -131,28 +131,26 @@ const DrawerGlobalStyles = createGlobalStyle`
     color: var(--kf-color-gray-700, #374151);
   }
 
-  .dark {
-    .kf-drawer__overlay {
-      background: color-mix(in srgb, #000000 70%, transparent);
-    }
+  .kf-drawer__overlay.dark {
+    background: color-mix(in srgb, #000000 70%, transparent);
+  }
 
-    .kf-drawer__content {
-      background: var(--kf-color-gray-900, #020617);
-      color: var(--kf-color-gray-50, #f9fafb);
-      border-color: var(--kf-color-gray-800, rgba(15, 23, 42, 0.6));
-    }
+  .kf-drawer__content.dark {
+    background: var(--kf-color-gray-900, #020617);
+    color: var(--kf-color-gray-50, #f9fafb);
+    border-color: var(--kf-color-gray-800, rgba(15, 23, 42, 0.6));
+  }
 
-    .kf-drawer__handle {
-      background: var(--kf-color-gray-700, rgba(148, 163, 184, 0.6));
-    }
+  .kf-drawer__content.dark .kf-drawer__handle {
+    background: var(--kf-color-gray-400, #9ca3af);
+  }
 
-    .kf-drawer__title {
-      color: var(--kf-color-gray-50, #f9fafb);
-    }
+  .kf-drawer__content.dark .kf-drawer__title {
+    color: var(--kf-color-gray-50, #f9fafb);
+  }
 
-    .kf-drawer__description {
-      color: var(--kf-color-gray-200, #e5e7eb);
-    }
+  .kf-drawer__content.dark .kf-drawer__description {
+    color: var(--kf-color-gray-300, #d1d5db);
   }
 
   @keyframes kf-drawer-fade-in {
@@ -278,6 +276,21 @@ const DrawerGlobalStyles = createGlobalStyle`
   }
 `;
 
+function useIsDark() {
+  const [dark, setDark] = React.useState(false);
+
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const update = () => setDark(root.classList.contains("dark"));
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  return dark;
+}
+
 function Drawer({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
@@ -311,10 +324,11 @@ function DrawerOverlay({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Overlay>) {
+  const dark = useIsDark();
   return (
     <DrawerPrimitive.Overlay
       data-slot="drawer-overlay"
-      className={cn("kf-drawer__overlay", className)}
+      className={cn("kf-drawer__overlay", dark && "dark", className)}
       {...props}
     />
   );
@@ -325,12 +339,13 @@ function DrawerContent({
   children,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Content>) {
+  const dark = useIsDark();
   return (
     <DrawerPortal data-slot="drawer-portal">
       <DrawerOverlay />
       <DrawerPrimitive.Content
         data-slot="drawer-content"
-        className={cn("kf-drawer__content", className)}
+        className={cn("kf-drawer__content", dark && "dark", className)}
         {...props}
       >
         <div className="kf-drawer__handle" />
