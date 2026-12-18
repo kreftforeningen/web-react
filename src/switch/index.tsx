@@ -8,10 +8,13 @@ import { cn } from "@/lib/utils";
 
 const SwitchGlobalStyles = createGlobalStyle`
   .kf-switch {
+    --kf-switch-thumb: calc(var(--kf-spacing, 0.25rem) * 4);
+    --kf-switch-pad: 2px;
     display: inline-flex;
     align-items: center;
-    width: 2rem;
-    height: 1.15rem;
+    flex-shrink: 0;
+    width: calc(var(--kf-switch-thumb) * 2 + var(--kf-switch-pad) * 2);
+    height: calc(var(--kf-switch-thumb) + var(--kf-switch-pad) * 2);
     border-radius: var(--kf-radius-full, 9999px);
     border: none;
     background: var(--kf-color-gray-400, oklch(0.85 0 0));
@@ -19,6 +22,7 @@ const SwitchGlobalStyles = createGlobalStyle`
     transition: background 120ms var(--kf-ease-in-out, ease);
     outline: none;
     position: relative;
+    box-sizing: border-box;
   }
 
   .dark .kf-switch {
@@ -34,9 +38,16 @@ const SwitchGlobalStyles = createGlobalStyle`
   }
 
   .kf-switch:focus-visible {
+    outline: none;
     box-shadow:
-      0 0 0 2px var(--kf-color-blue-400, rgba(59, 130, 246, 0.2)),
-      0 0 0 4px color-mix(in srgb, var(--kf-color-blue-400, rgba(59, 130, 246, 0.2)) 60%, transparent);
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-switch:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-switch[data-disabled="true"] {
@@ -46,20 +57,26 @@ const SwitchGlobalStyles = createGlobalStyle`
 
   .kf-switch__thumb {
     pointer-events: none;
-    width: calc(var(--kf-spacing, 0.25rem) * 4);
-    height: calc(var(--kf-spacing, 0.25rem) * 4);
+    width: var(--kf-switch-thumb);
+    height: var(--kf-switch-thumb);
     border-radius: var(--kf-radius-full, 9999px);
     background: var(--kf-color-white, #ffffff);
     position: absolute;
-    left: calc((1.15rem - 1rem) / 2);
-    top: 50%;
-    transform: translateY(-50%);
+    left: var(--kf-switch-pad);
+    top: var(--kf-switch-pad);
     transition: left 120ms var(--kf-ease-in-out, ease), background 120ms var(--kf-ease-in-out, ease);
   }
 
   .kf-switch[data-state="checked"] .kf-switch__thumb {
-    left: calc(100% - 1rem - (1.15rem - 1rem) / 2);
+    left: calc(100% - var(--kf-switch-thumb) - var(--kf-switch-pad));
     background: var(--kf-color-white, #ffffff);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kf-switch,
+    .kf-switch__thumb {
+      transition: none;
+    }
   }
 
   .dark .kf-switch[data-state="checked"] .kf-switch__thumb {

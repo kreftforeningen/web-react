@@ -11,15 +11,7 @@ import {
   FooterWrapper,
   Page,
 } from "@/lib/main";
-import {
-  HandCoins,
-  HeartIcon,
-  Map,
-  MessageCircle,
-  Phone,
-  ShoppingBasketIcon,
-  MailIcon,
-} from "lucide-react";
+import { Map, MessageCircle, Phone, MailIcon } from "lucide-react";
 import {
   FaFacebook,
   FaInstagram,
@@ -36,19 +28,13 @@ export default function FooterDemo() {
         <Page.Block width="3xl" gutters>
           <FooterActions>
             <Button variant="destructive" asChild>
-              <a href="#">
-                Støtt oss <HeartIcon />
-              </a>
+              <a href="#">Støtt oss</a>
             </Button>
             <Button variant="outline" asChild>
-              <a href="#">
-                Nettbutikk <ShoppingBasketIcon />
-              </a>
+              <a href="#">Nettbutikk</a>
             </Button>
             <Button variant="outline" asChild>
-              <a href="#">
-                Vipps 2277 <HandCoins />
-              </a>
+              <a href="#">Vipps 2277</a>
             </Button>
           </FooterActions>
 

@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
-import { CircleIcon } from "lucide-react";
 import { createGlobalStyle } from "styled-components";
 
 import { cn } from "@/lib/utils";
@@ -17,22 +16,32 @@ const RadioGroupGlobalStyles = createGlobalStyle`
   .kf-radio-group__item {
     position: relative;
     aspect-ratio: 1 / 1;
-    width: calc(var(--kf-spacing, 0.25rem) * 4);
-    height: calc(var(--kf-spacing, 0.25rem) * 4);
+    width: calc(var(--kf-spacing, 0.25rem) * 6);
+    height: calc(var(--kf-spacing, 0.25rem) * 6);
     flex-shrink: 0;
     border-radius: 9999px;
-    border: var(--kf-border-1, 1px) solid var(--kf-color-gray-300, rgba(15, 23, 42, 0.12));
-    background: var(--kf-color-gray-50, rgba(15, 23, 42, 0.08));
+    border: var(--kf-border-2, 2px) solid var(--kf-color-gray-500, #6b7280);
+    background: transparent;
     outline: none;
     transition:
-      color 120ms var(--kf-ease-in-out, ease),
+      background-color 120ms var(--kf-ease-in-out, ease),
       box-shadow 120ms var(--kf-ease-in-out, ease),
       border-color 120ms var(--kf-ease-in-out, ease);
     cursor: pointer;
   }
 
   .dark .kf-radio-group__item {
-    background: color-mix(in srgb, var(--kf-color-gray-50, rgba(148, 163, 184, 0.12)) 80%, transparent);
+    border-color: var(--kf-color-gray-400, #9ca3af);
+  }
+
+  .kf-radio-group__item[data-state="checked"] {
+    background: var(--kf-color-blue-700, #1d4ed8);
+    border-color: var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-radio-group__item[data-state="checked"] {
+    background: var(--kf-color-blue-400, #60a5fa);
+    border-color: var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-radio-group__item[aria-invalid="true"] {
@@ -41,41 +50,32 @@ const RadioGroupGlobalStyles = createGlobalStyle`
 
   .kf-radio-group__item[aria-invalid="true"]:focus-visible {
     box-shadow:
-      0 0 0 2px color-mix(in srgb, var(--kf-color-red-700, #b91c1c) 25%, transparent);
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-red-700, #b91c1c);
+  }
+
+  .dark .kf-radio-group__item[aria-invalid="true"]:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-red-400, #f87171);
   }
 
   .kf-radio-group__item:focus-visible {
-    border-color: var(--kf-color-blue-400, rgba(59, 130, 246, 0.6));
+    outline: none;
     box-shadow:
-      0 0 0 2px var(--kf-color-blue-400, rgba(59, 130, 246, 0.2)),
-      0 0 0 4px color-mix(in srgb, var(--kf-color-blue-400, rgba(59, 130, 246, 0.2)) 60%, transparent);
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-radio-group__item:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-radio-group__item:disabled {
     cursor: not-allowed;
     opacity: 0.5;
-  }
-
-  .kf-radio-group__indicator {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .kf-radio-group__icon {
-    width: calc(var(--kf-spacing, 0.25rem) * 2);
-    height: calc(var(--kf-spacing, 0.25rem) * 2);
-    transform: translate(-50%, -50%);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    fill: var(--kf-color-blue-600, #1d4ed8);
-  }
-
-  .dark .kf-radio-group__icon {
-    fill: var(--kf-color-blue-200, #bfdbfe);
   }
 `;
 
@@ -104,18 +104,7 @@ function RadioGroupItem({
       data-slot="radio-group-item"
       className={cn("kf-radio-group__item", className)}
       {...props}
-    >
-      <RadioGroupPrimitive.Indicator
-        data-slot="radio-group-indicator"
-        className="kf-radio-group__indicator"
-      >
-        <CircleIcon
-          className="kf-radio-group__icon"
-          aria-hidden="true"
-          focusable="false"
-        />
-      </RadioGroupPrimitive.Indicator>
-    </RadioGroupPrimitive.Item>
+    />
   );
 }
 

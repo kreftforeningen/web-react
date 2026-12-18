@@ -166,29 +166,41 @@ const BannerGlobalStyles = createGlobalStyle`
 `;
 
 type BannerProps = React.ComponentPropsWithoutRef<"div"> & {
+  as?: React.ElementType;
   variant?: BannerVariant;
   color?: BannerColor;
 };
 
-const Banner = React.forwardRef<HTMLDivElement, BannerProps>(
+const Banner = React.forwardRef<HTMLElement, BannerProps>(
   (
-    { variant = "default", color = "default", className, children, ...props },
+    {
+      as,
+      variant = "default",
+      color = "default",
+      className,
+      children,
+      ...props
+    },
     ref
-  ) => (
-    <div className="kf-banner-container">
-      <BannerGlobalStyles />
-      <div
-        ref={ref}
-        data-slot="banner"
-        data-variant={variant}
-        data-color={color}
-        className={cn("kf-banner", variant === "full" && "dark", className)}
-        {...props}
-      >
-        {children}
+  ) => {
+    const Comp = (as ?? "div") as React.ElementType;
+
+    return (
+      <div className="kf-banner-container">
+        <BannerGlobalStyles />
+        <Comp
+          ref={ref}
+          data-slot="banner"
+          data-variant={variant}
+          data-color={color}
+          className={cn("kf-banner", variant === "full" && "dark", className)}
+          {...props}
+        >
+          {children}
+        </Comp>
       </div>
-    </div>
-  )
+    );
+  }
 );
 
 Banner.displayName = "Banner";

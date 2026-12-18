@@ -140,7 +140,7 @@ const CommandGlobalStyles = createGlobalStyle`
     align-items: center;
     gap: calc(var(--kf-spacing, 0.25rem) * 2);
     padding: calc(var(--kf-spacing, 0.25rem) * 3) calc(var(--kf-spacing, 0.25rem) * 2);
-    border-radius: var(--kf-radius-sm, 0.125rem);
+    border-radius: var(--kf-radius-md, 0.375rem);
     font-size: var(--kf-text-base, 1rem);
     line-height: var(--kf-text-base--line-height, 1.5);
     cursor: pointer;
@@ -157,7 +157,7 @@ const CommandGlobalStyles = createGlobalStyle`
   }
 
   .kf-command__item svg:not([class*="text-"]) {
-    color: var(--kf-color-gray-500, rgba(15, 23, 42, 0.6));
+    color: var(--kf-color-gray-700, #374151);
   }
 
   .kf-command__item[data-selected="true"] {
@@ -208,7 +208,7 @@ const CommandGlobalStyles = createGlobalStyle`
     }
 
     .kf-command__item svg:not([class*="text-"]) {
-      color: var(--kf-color-gray-400, #9ca3af);
+      color: var(--kf-color-gray-300, #d1d5db);
     }
 
     .kf-command__item[data-selected="true"] {

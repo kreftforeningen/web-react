@@ -86,6 +86,15 @@ const TooltipGlobalStyles = createGlobalStyle`
 
   .kf-tooltip__trigger:focus-visible {
     outline: none;
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-tooltip__trigger:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-tooltip__arrow {

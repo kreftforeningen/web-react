@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { StyleSheetManager } from "styled-components";
+import { createGlobalStyle, StyleSheetManager } from "styled-components";
 
 import { ThemeProviderContext, type Theme } from "./context";
 
@@ -10,6 +10,20 @@ type ThemeProviderProps = {
   defaultTheme?: Theme;
   storageKey?: string;
 };
+
+const MotionStyles = createGlobalStyle`
+  @media (prefers-reduced-motion: reduce) {
+    [data-kreftforeningen-web-react],
+    [data-kreftforeningen-web-react] *,
+    [data-kreftforeningen-web-react] *::before,
+    [data-kreftforeningen-web-react] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+`;
 
 const WEB_REACT_SCOPE = "[data-kreftforeningen-web-react]";
 
@@ -98,6 +112,7 @@ function ThemeProvider({
   return (
     <StyleSheetManager stylisPlugins={[namespacePlugin]}>
       <div data-kreftforeningen-web-react className={resolvedTheme}>
+        <MotionStyles />
         <ThemeProviderContext.Provider value={value}>
           {children}
         </ThemeProviderContext.Provider>

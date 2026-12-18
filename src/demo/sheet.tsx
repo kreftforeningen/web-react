@@ -1,5 +1,6 @@
 import {
   Button,
+  Page,
   Sheet,
   SheetClose,
   SheetContent,
@@ -14,7 +15,7 @@ const sides = ["top", "right", "bottom", "left"] as const;
 
 export default function SheetDemo() {
   return (
-    <>
+    <Page.Block width="3xl" gutters>
       <h2>Sheet</h2>
       <div className="app-button-row">
         {sides.map((side) => (
@@ -38,6 +39,6 @@ export default function SheetDemo() {
           </Sheet>
         ))}
       </div>
-    </>
+    </Page.Block>
   );
 }

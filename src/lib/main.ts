@@ -105,10 +105,32 @@ export {
 export type { ChartConfig } from "../chart";
 export { Checkbox } from "../checkbox";
 export {
+  CodeBlock,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockActions,
+  CodeBlockCopyButton,
+  CodeBlockContent,
+  CodeBlockLine,
+  CodeBlockFooter,
+} from "../code-block";
+export {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../collapsible";
+export {
+  Combobox,
+  ComboboxTrigger,
+  ComboboxValue,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxList,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxItem,
+  ComboboxSeparator,
+} from "../combobox";
 export {
   Command,
   CommandDialog,
@@ -137,6 +159,7 @@ export {
   ContextMenuSubTrigger,
   ContextMenuRadioGroup,
 } from "../context-menu";
+export { DatePicker, DatePickerTrigger, DatePickerContent } from "../date-picker";
 export { DirectionProvider, useDirection } from "../direction";
 export {
   Dialog,
@@ -307,6 +330,38 @@ export {
 } from "../link-list";
 export { Marker, MarkerIcon, MarkerContent } from "../marker";
 export {
+  MediaContactCard,
+  MediaContactCardImage,
+  MediaContactCardBody,
+  MediaContactCardTitle,
+  MediaContactCardDescription,
+  MediaContactCardList,
+  MediaContactCardItem,
+  MediaContactCardItemTitle,
+  MediaContactCardItemDescription,
+} from "../media-contact-card";
+export type {
+  MediaContactCardProps,
+  MediaContactLink,
+  MediaImage,
+} from "../media-contact-card";
+export {
+  MediaLinks,
+  MediaLinksImage,
+  MediaLinksBody,
+  MediaLinksTitle,
+  MediaLinksDescription,
+  MediaLinksList,
+  MediaLinksItem,
+  MediaLinksItemTitle,
+  MediaLinksItemDescription,
+} from "../media-links";
+export type {
+  MediaLinksProps,
+  MediaLink,
+  MediaLinksImageSource,
+} from "../media-links";
+export {
   Menubar,
   MenubarPortal,
   MenubarMenu,
@@ -324,6 +379,21 @@ export {
   MenubarSubTrigger,
   MenubarSubContent,
 } from "../menubar";
+export {
+  MessageGroup,
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageHeader,
+} from "../message";
+export {
+  MessageScroller,
+  MessageScrollerViewport,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerButton,
+} from "../message-scroller";
 export { ModeToggle } from "../mode-toggle";
 export {
   NativeSelect,
@@ -367,6 +437,23 @@ export {
   PopoverAnchor,
 } from "../popover";
 export { Progress } from "../progress";
+export {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoiceDescription,
+  QuestionnaireChoices,
+  QuestionnaireDescription,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from "../questionnaire";
 export { RadioGroup, RadioGroupItem } from "../radio-group";
 export {
   ResizableHandle,
@@ -427,6 +514,14 @@ export {
 export { Skeleton } from "../skeleton";
 export { Slider } from "../slider";
 export { Spinner } from "../spinner";
+export {
+  Summary,
+  SummaryHeader,
+  SummaryTitle,
+  SummaryTrigger,
+  SummaryContent,
+} from "../summary";
+export type { SummaryProps } from "../summary";
 export { Switch } from "../switch";
 export {
   Table,
@@ -439,6 +534,16 @@ export {
   TableCaption,
 } from "../table";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "../tabs";
+export {
+  TableOfContents,
+  TableOfContentsTrigger,
+  TableOfContentsContent,
+  TableOfContentsItem,
+} from "../table-of-contents";
+export type {
+  TableOfContentsProps,
+  TableOfContentsLink,
+} from "../table-of-contents";
 export { Textarea } from "../textarea";
 export { ThemeProvider } from "../theme-provider";
 export { useTheme } from "../theme-provider/use-theme";
@@ -458,5 +563,15 @@ export {
   TooltipProvider,
   TooltipTrigger,
 } from "../tooltip";
+export {
+  Trace,
+  TraceLine,
+  TraceIcon,
+  TraceTitle,
+  TraceDescription,
+  TraceCollapsible,
+  TraceCollapsibleTrigger,
+  TraceCollapsibleContent,
+} from "../trace";
 export { useIsMobile } from "../hooks/use-mobile";
 export { VStack } from "@/vstack";

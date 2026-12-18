@@ -137,8 +137,8 @@ const CarouselGlobalStyles = createGlobalStyle`
   }
 
   .kf-carousel__dot {
-    width: calc(var(--kf-spacing, 0.25rem) * 4);
-    height: calc(var(--kf-spacing, 0.25rem) * 4);
+    width: calc(var(--kf-spacing, 0.25rem) * 6);
+    height: calc(var(--kf-spacing, 0.25rem) * 6);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -152,10 +152,21 @@ const CarouselGlobalStyles = createGlobalStyle`
       transform 160ms var(--kf-ease-in-out, ease);
   }
 
-  .kf-carousel__dot:hover,
+  .kf-carousel__dot:hover {
+    background: color-mix(in srgb, var(--kf-color-blue-700, #1d4ed8) 20%, transparent);
+  }
+
   .kf-carousel__dot:focus-visible {
     outline: none;
-    background: color-mix(in srgb, var(--kf-color-blue-400, rgba(59, 130, 246, 1)) 20%, transparent);
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-carousel__dot:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-carousel__dot[data-selected="true"] {

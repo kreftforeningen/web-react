@@ -64,8 +64,8 @@ const SliderGlobalStyles = createGlobalStyle`
 
   .kf-slider__thumb {
     display: block;
-    width: calc(var(--kf-spacing, 0.25rem) * 4);
-    height: calc(var(--kf-spacing, 0.25rem) * 4);
+    width: calc(var(--kf-spacing, 0.25rem) * 6);
+    height: calc(var(--kf-spacing, 0.25rem) * 6);
     border-radius: 9999px;
     border: var(--kf-border-2, 2px) solid var(--kf-color-blue-600, #1d4ed8);
     background: var(--kf-color-gray-50, #ffffff);
@@ -82,7 +82,14 @@ const SliderGlobalStyles = createGlobalStyle`
   .kf-slider__thumb:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 4px color-mix(in srgb, var(--kf-color-blue-400, rgba(59, 130, 246, 0.2)) 60%, transparent);
+      0 0 0 2px var(--kf-color-gray-50, #ffffff),
+      0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+  }
+
+  .dark .kf-slider__thumb:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+      0 0 0 4px var(--kf-color-blue-400, #60a5fa);
   }
 
   .kf-slider__thumb:disabled {
