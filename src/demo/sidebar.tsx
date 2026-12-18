@@ -1,5 +1,8 @@
+import * as React from "react";
+import { FolderKanban, LayoutDashboard, ListTodo, Settings } from "lucide-react";
+
 import {
-  Button,
+  Page,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -10,6 +13,7 @@ import {
   SidebarInput,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
@@ -17,20 +21,80 @@ import {
   SidebarTrigger,
 } from "@/lib/main";
 
-const menuItems = [
-  { label: "Dashboard", active: true },
-  { label: "Projects", active: false },
-  { label: "Tasks", active: false },
-];
+const navigation = [
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    description: "A snapshot of the work happening this week.",
+    items: ["12 open requests", "4 reviews waiting", "Campaign launches Monday"],
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    icon: FolderKanban,
+    description: "Active work across the organisation.",
+    items: ["Screening campaign", "Volunteer onboarding", "Research briefing"],
+  },
+  {
+    id: "tasks",
+    label: "Tasks",
+    icon: ListTodo,
+    badge: "3",
+    description: "Three tasks need attention.",
+    items: [
+      "Review the April newsletter",
+      "Confirm the venue",
+      "Send the speaker list",
+    ],
+  },
+] as const;
+
+const settings = {
+  id: "settings",
+  label: "Settings",
+  description: "Workspace preferences for this demo.",
+  items: ["Language: Norwegian", "Notifications: On", "Theme: Follows the page"],
+};
 
 export default function SidebarDemo() {
+  const [active, setActive] = React.useState<(typeof navigation)[number]["id"] | "settings">(
+    "dashboard"
+  );
+  const [query, setQuery] = React.useState("");
+  const normalizedQuery = query.trim().toLowerCase();
+  const visible = navigation.filter((item) =>
+    item.label.toLowerCase().includes(normalizedQuery)
+  );
+  const section =
+    active === "settings"
+      ? settings
+      : navigation.find((item) => item.id === active) ?? navigation[0];
+
   return (
-    <>
+    <Page.Block width="3xl" gutters>
       <h2>Sidebar</h2>
-      <SidebarProvider>
+      <SidebarProvider
+        className="app-sidebar-frame"
+        style={{ height: "36rem", minHeight: 0 }}
+      >
         <Sidebar collapsible="icon">
           <SidebarHeader>
-            <SidebarInput placeholder="Search..." />
+            <div className="app-sidebar-brand">
+              <span className="app-sidebar-mark" aria-hidden="true">
+                K
+              </span>
+              <span className="kf-sidebar__header-copy">
+                <strong>Kreftforeningen</strong>
+                <span>Workspace</span>
+              </span>
+            </div>
+            <SidebarInput
+              aria-label="Search"
+              placeholder="Search..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
           </SidebarHeader>
           <SidebarSeparator />
           <SidebarContent>
@@ -38,33 +102,63 @@ export default function SidebarDemo() {
               <SidebarGroupLabel>Navigation</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {menuItems.map((item) => (
-                    <SidebarMenuItem key={item.label}>
-                      <SidebarMenuButton isActive={item.active}>
-                        {item.label}
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
+                  {visible.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <SidebarMenuItem key={item.id}>
+                        <SidebarMenuButton
+                          isActive={active === item.id}
+                          aria-current={active === item.id ? "page" : undefined}
+                          onClick={() => setActive(item.id)}
+                        >
+                          <Icon aria-hidden="true" />
+                          <span>{item.label}</span>
+                        </SidebarMenuButton>
+                        {"badge" in item ? (
+                          <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
+                        ) : null}
+                      </SidebarMenuItem>
+                    );
+                  })}
                 </SidebarMenu>
+                {visible.length === 0 ? (
+                  <p className="app-sidebar-empty" role="status">
+                    No matches.
+                  </p>
+                ) : null}
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
           <SidebarFooter>
-            <Button variant="outline" size="sm">
-              Settings
-            </Button>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={active === "settings"}
+                  aria-current={active === "settings" ? "page" : undefined}
+                  onClick={() => setActive("settings")}
+                >
+                  <Settings aria-hidden="true" />
+                  <span>Settings</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
           </SidebarFooter>
         </Sidebar>
-        <SidebarInset className="app-padding-md">
-          <div className="app-inline-gap-sm">
+        <SidebarInset>
+          <div className="app-sidebar-toolbar">
             <SidebarTrigger />
-            <h3 className="app-text-semibold m-0">Select an item</h3>
+            <h3>{section.label}</h3>
           </div>
-          <p className="app-muted-text-sm">
-            Use the sidebar to navigate between different sections.
-          </p>
+          <div className="app-sidebar-panel">
+            <p>{section.description}</p>
+            <ul className="app-sidebar-list">
+              {section.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </SidebarInset>
       </SidebarProvider>
-    </>
+    </Page.Block>
   );
 }
