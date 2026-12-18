@@ -13,6 +13,7 @@ export default function HoverCardDemo() {
   return (
     <Page.Block width="3xl" gutters>
       <h2>Hover Card</h2>
+      <div className="app-button-row">
       <HoverCard>
         <HoverCardTrigger asChild>
           <Button variant="link">@nextjs</Button>
@@ -31,6 +32,15 @@ export default function HoverCardDemo() {
           </div>
         </HoverCardContent>
       </HoverCard>
+      <HoverCard>
+        <HoverCardTrigger asChild>
+          <Button variant="outline">Top</Button>
+        </HoverCardTrigger>
+        <HoverCardContent side="top">
+          This card opens above the trigger.
+        </HoverCardContent>
+      </HoverCard>
+      </div>
     </Page.Block>
   );
 }

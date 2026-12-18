@@ -32,6 +32,9 @@ export default function NavigationMenuDemo() {
               <NavigationMenuLink href="#">Navigation</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink href="#docs">Docs</NavigationMenuLink>
+          </NavigationMenuItem>
           <NavigationMenuIndicator />
           <NavigationMenuItem>
             <NavigationMenuTrigger>Components</NavigationMenuTrigger>
