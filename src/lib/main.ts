@@ -330,6 +330,38 @@ export {
 } from "../link-list";
 export { Marker, MarkerIcon, MarkerContent } from "../marker";
 export {
+  MediaContactCard,
+  MediaContactCardImage,
+  MediaContactCardBody,
+  MediaContactCardTitle,
+  MediaContactCardDescription,
+  MediaContactCardList,
+  MediaContactCardItem,
+  MediaContactCardItemTitle,
+  MediaContactCardItemDescription,
+} from "../media-contact-card";
+export type {
+  MediaContactCardProps,
+  MediaContactLink,
+  MediaImage,
+} from "../media-contact-card";
+export {
+  MediaLinks,
+  MediaLinksImage,
+  MediaLinksBody,
+  MediaLinksTitle,
+  MediaLinksDescription,
+  MediaLinksList,
+  MediaLinksItem,
+  MediaLinksItemTitle,
+  MediaLinksItemDescription,
+} from "../media-links";
+export type {
+  MediaLinksProps,
+  MediaLink,
+  MediaLinksImageSource,
+} from "../media-links";
+export {
   Menubar,
   MenubarPortal,
   MenubarMenu,
@@ -482,6 +514,14 @@ export {
 export { Skeleton } from "../skeleton";
 export { Slider } from "../slider";
 export { Spinner } from "../spinner";
+export {
+  Summary,
+  SummaryHeader,
+  SummaryTitle,
+  SummaryTrigger,
+  SummaryContent,
+} from "../summary";
+export type { SummaryProps } from "../summary";
 export { Switch } from "../switch";
 export {
   Table,
@@ -494,6 +534,16 @@ export {
   TableCaption,
 } from "../table";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "../tabs";
+export {
+  TableOfContents,
+  TableOfContentsTrigger,
+  TableOfContentsContent,
+  TableOfContentsItem,
+} from "../table-of-contents";
+export type {
+  TableOfContentsProps,
+  TableOfContentsLink,
+} from "../table-of-contents";
 export { Textarea } from "../textarea";
 export { ThemeProvider } from "../theme-provider";
 export { useTheme } from "../theme-provider/use-theme";

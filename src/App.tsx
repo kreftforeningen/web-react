@@ -73,6 +73,8 @@ const KbdDemo = lazy(() => import("@/demo/kbd"));
 const LabelDemo = lazy(() => import("@/demo/label"));
 const LinkListDemo = lazy(() => import("@/demo/link-list"));
 const MarkerDemo = lazy(() => import("@/demo/marker"));
+const MediaContactCardDemo = lazy(() => import("@/demo/media-contact-card"));
+const MediaLinksDemo = lazy(() => import("@/demo/media-links"));
 const MenubarDemo = lazy(() => import("@/demo/menubar"));
 const MessageDemo = lazy(() => import("@/demo/message"));
 const MessageScrollerDemo = lazy(() => import("@/demo/message-scroller"));
@@ -95,8 +97,10 @@ const SkeletonDemo = lazy(() => import("@/demo/skeleton"));
 const SliderDemo = lazy(() => import("@/demo/slider"));
 const SonnerDemo = lazy(() => import("@/demo/sonner"));
 const SpinnerDemo = lazy(() => import("@/demo/spinner"));
+const SummaryDemo = lazy(() => import("@/demo/summary"));
 const SwitchDemo = lazy(() => import("@/demo/switch"));
 const TableDemo = lazy(() => import("@/demo/table"));
+const TableOfContentsDemo = lazy(() => import("@/demo/table-of-contents"));
 const TabsDemo = lazy(() => import("@/demo/tabs"));
 const TextareaDemo = lazy(() => import("@/demo/textarea"));
 const TimelineDemo = lazy(() => import("@/demo/timeline"));
@@ -301,6 +305,14 @@ const navigationItems = [
     to: "/marker",
   },
   {
+    label: "Media Contact Card",
+    to: "/media-contact-card",
+  },
+  {
+    label: "Media Links",
+    to: "/media-links",
+  },
+  {
     label: "Menubar",
     to: "/menubar",
   },
@@ -389,12 +401,20 @@ const navigationItems = [
     to: "/spinner",
   },
   {
+    label: "Summary",
+    to: "/summary",
+  },
+  {
     label: "Switch",
     to: "/switch",
   },
   {
     label: "Table",
     to: "/table",
+  },
+  {
+    label: "Table of Contents",
+    to: "/table-of-contents",
   },
   {
     label: "Tabs",
@@ -837,6 +857,22 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/media-contact-card",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <MediaContactCardDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/media-links",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <MediaLinksDemo />
+          </Suspense>
+        ),
+      },
+      {
         path: "/menubar",
         element: (
           <Suspense fallback={<Spinner />}>
@@ -1013,6 +1049,14 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/summary",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <SummaryDemo />
+          </Suspense>
+        ),
+      },
+      {
         path: "/switch",
         element: (
           <Suspense fallback={<Spinner />}>
@@ -1025,6 +1069,14 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<Spinner />}>
             <TableDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/table-of-contents",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <TableOfContentsDemo />
           </Suspense>
         ),
       },
