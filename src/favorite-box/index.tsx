@@ -13,11 +13,11 @@ import {
   ItemMedia,
 } from "@/item";
 import { cn } from "@/lib/utils";
+import defaultImageSrc from "./logo-symbol.svg?inline";
 
 const DEFAULT_HREF =
   "https://www.google.com/preferences/source?q=kreftforeningen.no";
-const DEFAULT_IMAGE_SRC =
-  "https://kreftforeningen.no/content/uploads/2026/11/kreftforeningen-symbol.svg";
+const DEFAULT_IMAGE_SRC = defaultImageSrc;
 const DEFAULT_ACTION_LABEL = "Legg til som favoritt";
 
 const FavoriteBoxGlobalStyles = createGlobalStyle`
