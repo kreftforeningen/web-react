@@ -1,0 +1,97 @@
+.app-demo-viewport {
+  width: 100%;
+}
+
+.app-demo-viewport__toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--kf-spacing, 0.25rem) * 3);
+  margin-block-end: calc(var(--kf-spacing, 0.25rem) * 4);
+}
+
+.app-demo-viewport__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--kf-spacing, 0.25rem) * 2);
+}
+
+.app-demo-viewport__label {
+  margin: 0;
+  font-size: var(--kf-text-sm, 0.875rem);
+  font-weight: 500;
+  color: var(--kf-color-gray-700, #374151);
+}
+
+.dark .app-demo-viewport__label {
+  color: var(--kf-color-gray-300, #d1d5db);
+}
+
+.app-demo-viewport__options .kf-btn {
+  min-height: var(--kf-btn-height-md, 44px);
+}
+
+.app-demo-viewport__options .kf-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.app-demo-viewport__options .kf-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--kf-color-gray-50, #ffffff),
+    0 0 0 4px var(--kf-color-blue-700, #1d4ed8);
+}
+
+.dark .app-demo-viewport__options .kf-btn:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--kf-color-gray-950, #0b0b0b),
+    0 0 0 4px var(--kf-color-blue-400, #60a5fa);
+}
+
+.app-demo-viewport__stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--kf-spacing, 0.25rem) * 4);
+  border-radius: var(--kf-radius-2xl, 1rem);
+  background: var(--kf-color-gray-100, #f3f4f6);
+}
+
+.dark .app-demo-viewport__stage {
+  background: var(--kf-color-gray-800, #1f2937);
+}
+
+.app-demo-viewport__frame {
+  max-width: 100%;
+  height: min(48rem, calc(100vh - 16rem));
+  min-height: 28rem;
+  overflow: hidden;
+  border-radius: var(--kf-radius-2xl, 1rem);
+  background: var(--kf-color-white, #ffffff);
+  box-shadow: var(
+    --kf-shadow-sm,
+    0 1px 3px 0 rgb(15 23 42 / 0.1),
+    0 1px 2px -1px rgb(15 23 42 / 0.1)
+  );
+  transition: width 180ms var(--kf-ease-in-out, ease);
+}
+
+.dark .app-demo-viewport__frame {
+  background: var(--kf-color-gray-900, #111827);
+}
+
+.app-demo-viewport__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-demo-viewport__frame {
+    transition: none;
+  }
+}
