@@ -32,6 +32,14 @@ export default function FavoriteBoxDemo() {
         </VStack>
 
         <VStack gap={3}>
+          <h3>Compact with description</h3>
+          <FavoriteBox
+            description="Se mer fra Kreftforeningen"
+            actionLabel="Legg til som favoritt på Google"
+          />
+        </VStack>
+
+        <VStack gap={3}>
           <h3>Custom content</h3>
           <FavoriteBox>
             <FavoriteBoxImage />

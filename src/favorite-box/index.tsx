@@ -104,7 +104,8 @@ const FavoriteBoxGlobalStyles = createGlobalStyle`
       align-self: center;
     }
 
-    .kf-favorite-box:has(.kf-favorite-box__description) .kf-favorite-box__image {
+    .kf-favorite-box:has(.kf-favorite-box__title):has(.kf-favorite-box__description)
+      .kf-favorite-box__image {
       grid-row: 1 / span 2;
     }
 
