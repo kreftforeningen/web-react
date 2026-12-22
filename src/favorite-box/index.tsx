@@ -87,14 +87,31 @@ const FavoriteBoxGlobalStyles = createGlobalStyle`
 
   @container favorite-box (max-width: 35rem) {
     .kf-item.kf-favorite-box {
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: calc(var(--kf-spacing, 0.25rem) * 4);
+      row-gap: calc(var(--kf-spacing, 0.25rem) * 3);
     }
 
     .kf-favorite-box__content {
-      flex-basis: calc(
-        100% - (var(--kf-spacing, 0.25rem) * 12) -
-          (var(--kf-spacing, 0.25rem) * 4)
-      );
+      display: contents;
+    }
+
+    .kf-favorite-box__image {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .kf-favorite-box__title {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+    }
+
+    .kf-favorite-box__description,
+    .kf-favorite-box .kf-item-actions {
+      grid-column: 1 / -1;
     }
 
     .kf-favorite-box .kf-item-actions {
