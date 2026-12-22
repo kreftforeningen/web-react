@@ -59,6 +59,7 @@ const DrawerDemo = lazy(() => import("@/demo/drawer"));
 const DropdownMenuDemo = lazy(() => import("@/demo/dropdown-menu"));
 const EmptyDemo = lazy(() => import("@/demo/empty"));
 const FactBoxDemo = lazy(() => import("@/demo/fact-box"));
+const FavoriteBoxDemo = lazy(() => import("@/demo/favorite-box"));
 const FeedbackDemo = lazy(() => import("@/demo/feedback"));
 const FieldDemo = lazy(() => import("@/demo/field"));
 const FooterDemo = lazy(() => import("@/demo/footer"));
@@ -247,6 +248,10 @@ const navigationItems = [
   {
     label: "Fact Box",
     to: "/fact-box",
+  },
+  {
+    label: "Favorite Box",
+    to: "/favorite-box",
   },
   {
     label: "Feedback",
@@ -741,6 +746,14 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<Spinner />}>
             <FactBoxDemo />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/favorite-box",
+        element: (
+          <Suspense fallback={<Spinner />}>
+            <FavoriteBoxDemo />
           </Suspense>
         ),
       },
