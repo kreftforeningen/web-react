@@ -91,7 +91,7 @@ const FavoriteBoxGlobalStyles = createGlobalStyle`
       grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
       column-gap: calc(var(--kf-spacing, 0.25rem) * 4);
-      row-gap: calc(var(--kf-spacing, 0.25rem) * 3);
+      row-gap: calc(var(--kf-spacing, 0.25rem) * 2);
     }
 
     .kf-favorite-box__content {
@@ -101,21 +101,22 @@ const FavoriteBoxGlobalStyles = createGlobalStyle`
     .kf-favorite-box__image {
       grid-column: 1;
       grid-row: 1;
-    }
-
-    .kf-favorite-box__title {
-      grid-column: 2;
-      grid-row: 1;
       align-self: center;
     }
 
-    .kf-favorite-box__description,
-    .kf-favorite-box .kf-item-actions {
-      grid-column: 1 / -1;
+    .kf-favorite-box:has(.kf-favorite-box__description) .kf-favorite-box__image {
+      grid-row: 1 / span 2;
+    }
+
+    .kf-favorite-box__title,
+    .kf-favorite-box__description {
+      grid-column: 2;
     }
 
     .kf-favorite-box .kf-item-actions {
+      grid-column: 1 / -1;
       width: 100%;
+      margin-block-start: calc(var(--kf-spacing, 0.25rem) * 2);
     }
 
     .kf-favorite-box .kf-item-actions .kf-btn {
