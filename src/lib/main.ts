@@ -229,6 +229,15 @@ export {
   FactBoxDescription,
 } from "../fact-box";
 export {
+  FavoriteBox,
+  FavoriteBoxImage,
+  FavoriteBoxContent,
+  FavoriteBoxTitle,
+  FavoriteBoxDescription,
+  FavoriteBoxAction,
+} from "../favorite-box";
+export type { FavoriteBoxProps } from "../favorite-box";
+export {
   Feedback,
   FeedbackHeader,
   FeedbackTitle,
