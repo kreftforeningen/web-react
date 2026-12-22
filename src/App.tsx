@@ -110,12 +110,43 @@ const TooltipDemo = lazy(() => import("@/demo/tooltip"));
 const TraceDemo = lazy(() => import("@/demo/trace"));
 
 import { ThemeProvider } from "./theme-provider";
+import { DemoThemeSync, DemoViewport } from "./demo/viewport";
+
+function isDemoEmbed() {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
 
 function RootLayout() {
+  if (isDemoEmbed()) {
+    return (
+      <Page>
+        <DemoThemeSync />
+        <Outlet />
+      </Page>
+    );
+  }
+
   return (
-    <Page footer={<FooterDemo />}>
-      <Outlet />
-    </Page>
+    <>
+      <Page.Block width="3xl" gutters>
+        <HeaderWrapper>
+          <HeaderTitle href="/">@kreftforeningen/web-react</HeaderTitle>
+
+          <HeaderButton href="https://kreftforeningen.no" variant="outline">
+            Til Kreftforeningen <ArrowRightIcon />
+          </HeaderButton>
+
+          <MenuWithFilter />
+        </HeaderWrapper>
+      </Page.Block>
+      <Page footer={<FooterDemo />}>
+        <DemoViewport />
+      </Page>
+    </>
   );
 }
 
@@ -463,22 +494,7 @@ function useMenuFilter(items: typeof navigationItems) {
 
 const router = createBrowserRouter([
   {
-    element: (
-      <>
-        <Page.Block width="3xl" gutters>
-          <HeaderWrapper>
-            <HeaderTitle href="/">@kreftforeningen/web-react</HeaderTitle>
-
-            <HeaderButton href="https://kreftforeningen.no" variant="outline">
-              Til Kreftforeningen <ArrowRightIcon />
-            </HeaderButton>
-
-            <MenuWithFilter />
-          </HeaderWrapper>
-        </Page.Block>
-        <RootLayout />
-      </>
-    ),
+    element: <RootLayout />,
     children: [
       {
         path: "/",
