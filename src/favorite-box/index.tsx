@@ -98,9 +98,16 @@ const FavoriteBoxGlobalStyles = createGlobalStyle`
     }
 
     .kf-favorite-box .kf-item-actions {
-      margin-inline-start: calc(
-        (var(--kf-spacing, 0.25rem) * 12) + (var(--kf-spacing, 0.25rem) * 4)
-      );
+      width: 100%;
+    }
+
+    .kf-favorite-box .kf-item-actions .kf-btn {
+      width: 100%;
+      height: auto;
+      min-height: var(--kf-btn-height-md, 44px);
+      padding-block: calc(var(--kf-spacing, 0.25rem) * 2);
+      white-space: normal;
+      text-align: center;
     }
   }
 
